@@ -1,0 +1,39 @@
+### Listar conversas
+GET http://localhost:8080/api/conversations
+
+### Mensagens da conversa 1
+GET http://localhost:8080/api/conversations/1/messages
+
+### Responder na conversa 1
+POST http://localhost:8080/api/conversations/1/messages
+Content-Type: application/json
+
+{ "text": "Ola! Vou verificar seu pedido agora." }
+
+### Nova mensagem recebida na conversa 1
+POST http://localhost:8080/api/webhooks/inbound
+Content-Type: application/json
+
+{
+  "provider": "zap",
+  "externalId": "evt-9001",
+  "channelAccount": "loja-oficial",
+  "contactIdentity": "+5511999998888",
+  "contactName": "Maria Souza",
+  "text": "Oi de novo",
+  "sentAt": "2026-06-01T14:40:00Z"
+}
+
+### Outra mensagem recebida na conversa 1
+POST http://localhost:8080/api/webhooks/inbound
+Content-Type: application/json
+
+{
+  "provider": "zap",
+  "externalId": "evt-9002",
+  "channelAccount": "loja-oficial",
+  "contactIdentity": "+5511999998888",
+  "contactName": "Maria Souza",
+  "text": "mais uma mensagem",
+  "sentAt": "2026-06-01T03:00:00Z"
+}
